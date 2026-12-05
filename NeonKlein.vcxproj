@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<ItemGroup Label="ProjectConfigurations">
+<ProjectConfiguration Include="Debug|Win32"><Configuration>Debug</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+<ProjectConfiguration Include="Release|Win32"><Configuration>Release</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+<ProjectConfiguration Include="Debug|Xbox 360"><Configuration>Debug</Configuration><Platform>Xbox 360</Platform></ProjectConfiguration>
+<ProjectConfiguration Include="Release|Xbox 360"><Configuration>Release</Configuration><Platform>Xbox 360</Platform></ProjectConfiguration>
+</ItemGroup>
+<PropertyGroup Label="Globals"><ProjectGuid>{CE5D179E-97AF-4C84-B5EC-47F9E3A1C310}</ProjectGuid><RootNamespace>NeonKlein</RootNamespace><Keyword>Win32Proj</Keyword></PropertyGroup>
+<Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration"><ConfigurationType>Application</ConfigurationType><PlatformToolset>v100</PlatformToolset><UseDebugLibraries>true</UseDebugLibraries><CharacterSet>MultiByte</CharacterSet></PropertyGroup>
+<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration"><ConfigurationType>Application</ConfigurationType><PlatformToolset>v100</PlatformToolset><UseDebugLibraries>false</UseDebugLibraries><CharacterSet>MultiByte</CharacterSet></PropertyGroup>
+<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Xbox 360'" Label="Configuration"><ConfigurationType>Application</ConfigurationType><PlatformToolset>2010-01</PlatformToolset><UseDebugLibraries>true</UseDebugLibraries><CharacterSet>MultiByte</CharacterSet></PropertyGroup>
+<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Xbox 360'" Label="Configuration"><ConfigurationType>Application</ConfigurationType><PlatformToolset>2010-01</PlatformToolset><UseDebugLibraries>false</UseDebugLibraries><CharacterSet>MultiByte</CharacterSet></PropertyGroup>
+<Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+<PropertyGroup Condition="'$(Platform)'=='Win32' And '$(DXSDK_DIR)'!=''">
+<IncludePath>$(IncludePath);$(DXSDK_DIR)Include</IncludePath>
+<LibraryPath>$(LibraryPath);$(DXSDK_DIR)Lib\x86</LibraryPath>
+</PropertyGroup>
+<PropertyGroup><OutDir>$(ProjectDir)bin\$(Platform)\$(Configuration)\</OutDir><IntDir>$(ProjectDir)obj\$(Platform)\$(Configuration)\</IntDir><TargetName>default</TargetName></PropertyGroup>
+<ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'"><ClCompile><WarningLevel>Level3</WarningLevel><Optimization>Disabled</Optimization><PrecompiledHeader>NotUsing</PrecompiledHeader><PreprocessorDefinitions>WIN32;_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions></ClCompile><Link><AdditionalDependencies>d3d9.lib;d3dx9.lib;xaudio2.lib;xinput.lib;ole32.lib;%(AdditionalDependencies)</AdditionalDependencies><SubSystem>Windows</SubSystem></Link></ItemDefinitionGroup>
+<ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'"><ClCompile><WarningLevel>Level3</WarningLevel><Optimization>MaxSpeed</Optimization><PrecompiledHeader>NotUsing</PrecompiledHeader><PreprocessorDefinitions>WIN32;NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions></ClCompile><Link><AdditionalDependencies>d3d9.lib;d3dx9.lib;xaudio2.lib;xinput.lib;ole32.lib;%(AdditionalDependencies)</AdditionalDependencies><SubSystem>Windows</SubSystem></Link></ItemDefinitionGroup>
+<ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Xbox 360'"><ClCompile><WarningLevel>Level3</WarningLevel><Optimization>Disabled</Optimization><PrecompiledHeader>NotUsing</PrecompiledHeader><PreprocessorDefinitions>_XBOX;_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions></ClCompile><Link><AdditionalDependencies>d3d9.lib;d3dx9.lib;xaudio2.lib;xapilib.lib;%(AdditionalDependencies)</AdditionalDependencies></Link><ImageXex><OutputFile>$(OutDir)default.xex</OutputFile></ImageXex></ItemDefinitionGroup>
+<ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Xbox 360'"><ClCompile><WarningLevel>Level3</WarningLevel><Optimization>MaxSpeed</Optimization><PrecompiledHeader>NotUsing</PrecompiledHeader><PreprocessorDefinitions>_XBOX;NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions></ClCompile><Link><AdditionalDependencies>d3d9.lib;d3dx9.lib;xaudio2.lib;xapilib.lib;%(AdditionalDependencies)</AdditionalDependencies></Link><ImageXex><OutputFile>$(OutDir)default.xex</OutputFile></ImageXex></ItemDefinitionGroup>
+<ItemGroup><ClCompile Include="src\game.cpp" /><ClCompile Include="src\main.cpp" /><ClInclude Include="src\game.h" /></ItemGroup>
+<ItemDefinitionGroup><PostBuildEvent><Command>if not exist "$(OutDir)music" mkdir "$(OutDir)music"
+xcopy /Y /Q "$(ProjectDir)music\*.wav" "$(OutDir)music\"</Command></PostBuildEvent></ItemDefinitionGroup>
+<Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>
