@@ -1,0 +1,11 @@
+PASS: four independent aim/fire combinations, menu edge toggles, save round trip and legacy 100-level save migration.
+PASS: 20 distinct final bosses sequentially, victory only after all 20, tribute rendering, automatic replay from level 1 with retained progress.
+PASS: one new-record voice per run, reset on restart, gem-based record, bounded late difficulty.
+PASS: inertia, braking, bounds, directional sound events, bounded sound queue, shield feedback and decay.
+PASS: nearest enemy auto-aim, automatic fire, manual override, retargeting, idle without targets, combat modes, countdown and GO voice events.
+PASS: Zen 36000 ticks, Jukebox 1200 ticks, no combat/progress contamination, six-mode menu, four scenes, five auras, medal thresholds, PCM low/high response.
+PASS: aura geometry, trail and ring limits, expiry, reduced FX toggle, track BPM and reset.
+PASS: 20 boss rush stages and hazard patterns, all 48 common variants, 10 music slots, 500 completion badges, isolation of boss rush and trip.
+PASS: 36000 arcade ticks; 500 forced wave completions; victory and credits; 12000 Trip ticks with score/progress isolation; defeat/retry; checkpoint selection; geometry.
+
+Scope: C++03 game core only; Windows/XDK builds, audio playback, full combat and FPS not tested.

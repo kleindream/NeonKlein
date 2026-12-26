@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<ItemGroup Label="ProjectConfigurations">
+<ProjectConfiguration Include="Debug|Win32"><Configuration>Debug</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+<ProjectConfiguration Include="Release|Win32"><Configuration>Release</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+<ProjectConfiguration Include="Debug|Xbox 360"><Configuration>Debug</Configuration><Platform>Xbox 360</Platform></ProjectConfiguration>
+<ProjectConfiguration Include="Release|Xbox 360"><Configuration>Release</Configuration><Platform>Xbox 360</Platform></ProjectConfiguration>
+</ItemGroup>
+<PropertyGroup Label="Globals"><ProjectGuid>{CE5D179E-97AF-4C84-B5EC-47F9E3A1C310}</ProjectGuid><RootNamespace>NeonKlein</RootNamespace><Keyword>Win32Proj</Keyword></PropertyGroup>
+<Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration"><ConfigurationType>Application</ConfigurationType><PlatformToolset>v100</PlatformToolset><UseDebugLibraries>true</UseDebugLibraries><CharacterSet>MultiByte</CharacterSet></PropertyGroup>
+<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration"><ConfigurationType>Application</ConfigurationType><PlatformToolset>v100</PlatformToolset><UseDebugLibraries>false</UseDebugLibraries><CharacterSet>MultiByte</CharacterSet></PropertyGroup>
+<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Xbox 360'" Label="Configuration"><ConfigurationType>Application</ConfigurationType><PlatformToolset>2010-01</PlatformToolset><UseDebugLibraries>true</UseDebugLibraries><CharacterSet>MultiByte</CharacterSet></PropertyGroup>
+<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Xbox 360'" Label="Configuration"><ConfigurationType>Application</ConfigurationType><PlatformToolset>2010-01</PlatformToolset><UseDebugLibraries>false</UseDebugLibraries><CharacterSet>MultiByte</CharacterSet></PropertyGroup>
+<Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+<PropertyGroup Condition="'$(Platform)'=='Win32'">
+<NeonDXSDK Condition="'$(NeonDXSDK)'=='' And '$(DXSDK_DIR)'!='' And Exists('$(DXSDK_DIR)\Include\d3d9.h')">$(DXSDK_DIR)</NeonDXSDK>
+<NeonDXSDK Condition="'$(NeonDXSDK)'=='' And Exists('$(MSBuildProgramFiles32)\Microsoft DirectX SDK (June 2010)\Include\d3d9.h')">$(MSBuildProgramFiles32)\Microsoft DirectX SDK (June 2010)</NeonDXSDK>
+<NeonDXSDK Condition="'$(NeonDXSDK)'=='' And Exists('$(ProgramFiles)\Microsoft DirectX SDK (June 2010)\Include\d3d9.h')">$(ProgramFiles)\Microsoft DirectX SDK (June 2010)</NeonDXSDK>
+</PropertyGroup>
+<PropertyGroup Condition="'$(Platform)'=='Win32' And '$(NeonDXSDK)'!=''">
+<IncludePath>$(IncludePath);$(NeonDXSDK)\Include</IncludePath>
+<LibraryPath>$(LibraryPath);$(NeonDXSDK)\Lib\x86</LibraryPath>
+</PropertyGroup>
+<PropertyGroup><OutDir>$(ProjectDir)bin\$(Platform)\$(Configuration)\</OutDir><IntDir>$(ProjectDir)obj\$(Platform)\$(Configuration)\</IntDir><TargetName>default</TargetName></PropertyGroup>
+<ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'"><ClCompile><WarningLevel>Level3</WarningLevel><Optimization>Disabled</Optimization><PrecompiledHeader>NotUsing</PrecompiledHeader><PreprocessorDefinitions>WIN32;_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions></ClCompile><Link><AdditionalDependencies>d3d9.lib;d3dx9.lib;xinput.lib;ole32.lib;%(AdditionalDependencies)</AdditionalDependencies><SubSystem>Windows</SubSystem></Link></ItemDefinitionGroup>
+<ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'"><ClCompile><WarningLevel>Level3</WarningLevel><Optimization>MaxSpeed</Optimization><PrecompiledHeader>NotUsing</PrecompiledHeader><PreprocessorDefinitions>WIN32;NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions></ClCompile><Link><AdditionalDependencies>d3d9.lib;d3dx9.lib;xinput.lib;ole32.lib;%(AdditionalDependencies)</AdditionalDependencies><SubSystem>Windows</SubSystem></Link></ItemDefinitionGroup>
+<ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Xbox 360'"><ClCompile><WarningLevel>Level3</WarningLevel><Optimization>Disabled</Optimization><PrecompiledHeader>NotUsing</PrecompiledHeader><PreprocessorDefinitions>_XBOX;_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions></ClCompile><Link><AdditionalDependencies>d3d9.lib;d3dx9.lib;xaudio2.lib;xapilib.lib;xgraphics.lib;xmcore.lib;xboxkrnl.lib;%(AdditionalDependencies)</AdditionalDependencies></Link><ImageXex><OutputFile>$(OutDir)default.xex</OutputFile></ImageXex></ItemDefinitionGroup>
+<ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Xbox 360'"><ClCompile><WarningLevel>Level3</WarningLevel><Optimization>MaxSpeed</Optimization><PrecompiledHeader>NotUsing</PrecompiledHeader><PreprocessorDefinitions>_XBOX;NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions></ClCompile><Link><AdditionalDependencies>d3d9.lib;d3dx9.lib;xaudio2.lib;xapilib.lib;xgraphics.lib;xmcore.lib;xboxkrnl.lib;%(AdditionalDependencies)</AdditionalDependencies></Link><ImageXex><OutputFile>$(OutDir)default.xex</OutputFile></ImageXex></ItemDefinitionGroup>
+<ItemDefinitionGroup Condition="'$(Platform)'=='Win32' And '$(NeonDXSDK)'!=''">
+<ClCompile><AdditionalIncludeDirectories>$(NeonDXSDK)\Include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories></ClCompile>
+<Link><AdditionalLibraryDirectories>$(NeonDXSDK)\Lib\x86;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories></Link>
+</ItemDefinitionGroup>
+<ItemGroup><ClCompile Include="src\game.cpp" /><ClCompile Include="src\main.cpp" /><ClInclude Include="src\game.h" /></ItemGroup>
+<ItemDefinitionGroup><PostBuildEvent><Command>if not exist "$(OutDir)music" mkdir "$(OutDir)music"
+if exist "$(ProjectDir)music\*.wav" xcopy /Y /Q "$(ProjectDir)music\*.wav" "$(OutDir)music\"
+if not exist "$(OutDir)voice" mkdir "$(OutDir)voice"
+xcopy /Y /Q "$(ProjectDir)voice\*.wav" "$(OutDir)voice\"</Command></PostBuildEvent></ItemDefinitionGroup>
+<Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+<Target Name="NeonCheckDirectX" BeforeTargets="ClCompile" Condition="'$(Platform)'=='Win32'">
+<Error Condition="'$(NeonDXSDK)'=='' Or !Exists('$(NeonDXSDK)\Include\d3d9.h') Or !Exists('$(NeonDXSDK)\Include\d3dx9.h') Or !Exists('$(NeonDXSDK)\Include\xaudio2.h')" Text="DirectX SDK June 2010 nao encontrado ou incompleto. Instale o SDK de desenvolvimento ou defina NeonDXSDK com a pasta correta. O runtime sozinho nao basta." />
+</Target>
+</Project>

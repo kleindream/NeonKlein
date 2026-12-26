@@ -1,0 +1,3 @@
+Neon Klein 1.0 — Cosmic Reality
+Campaign complete candidate: 500 levels, 20 final bosses, independent aim/fire toggles, save migration, record voice fix, tribute and replay.
+Native Windows and Xbox 360 builds and playtests pending.

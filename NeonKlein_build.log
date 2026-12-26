@@ -1,0 +1,49 @@
+NEON KLEIN 1.0 - Windows x86 - VS2010 / DirectX June 2010
+Setting environment for using Microsoft Visual Studio 2010 x86 tools.
+game.cpp
+src\game.cpp(22) : warning C4244: 'argument' : conversion from 'int' to 'float', possible loss of data
+src\game.cpp(22) : warning C4244: 'argument' : conversion from 'int' to 'float', possible loss of data
+src\game.cpp(26) : warning C4244: 'initializing' : conversion from 'int' to 'float', possible loss of data
+src\game.cpp(87) : warning C4244: 'argument' : conversion from 'int' to 'float', possible loss of data
+src\game.cpp(99) : warning C4244: 'initializing' : conversion from 'int' to 'float', possible loss of data
+src\game.cpp(99) : warning C4244: 'initializing' : conversion from 'int' to 'float', possible loss of data
+src\game.cpp(122) : warning C4244: 'initializing' : conversion from 'int' to 'float', possible loss of data
+src\game.cpp(141) : warning C4244: 'argument' : conversion from 'int' to 'float', possible loss of data
+src\game.cpp(145) : warning C4244: 'initializing' : conversion from 'int' to 'float', possible loss of data
+src\game.cpp(145) : warning C4244: 'argument' : conversion from 'int' to 'float', possible loss of data
+src\game.cpp(150) : warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+        c:\Program Files (x86)\Microsoft Visual Studio 10.0\VC\INCLUDE\stdio.h(371) : see declaration of 'sprintf'
+src\game.cpp(150) : warning C4244: 'initializing' : conversion from 'int' to 'float', possible loss of data
+src\game.cpp(151) : warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+        c:\Program Files (x86)\Microsoft Visual Studio 10.0\VC\INCLUDE\stdio.h(371) : see declaration of 'sprintf'
+src\game.cpp(153) : warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+        c:\Program Files (x86)\Microsoft Visual Studio 10.0\VC\INCLUDE\stdio.h(371) : see declaration of 'sprintf'
+src\game.cpp(154) : warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+        c:\Program Files (x86)\Microsoft Visual Studio 10.0\VC\INCLUDE\stdio.h(371) : see declaration of 'sprintf'
+src\game.cpp(155) : warning C4244: 'initializing' : conversion from 'int' to 'float', possible loss of data
+src\game.cpp(155) : warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+        c:\Program Files (x86)\Microsoft Visual Studio 10.0\VC\INCLUDE\stdio.h(371) : see declaration of 'sprintf'
+src\game.cpp(155) : warning C4244: 'initializing' : conversion from 'int' to 'float', possible loss of data
+src\game.cpp(155) : warning C4244: 'argument' : conversion from 'int' to 'float', possible loss of data
+src\game.cpp(155) : warning C4244: 'argument' : conversion from 'int' to 'float', possible loss of data
+src\game.cpp(156) : warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+        c:\Program Files (x86)\Microsoft Visual Studio 10.0\VC\INCLUDE\stdio.h(371) : see declaration of 'sprintf'
+src\game.cpp(168) : warning C4996: 'sscanf': This function or variable may be unsafe. Consider using sscanf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+        c:\Program Files (x86)\Microsoft Visual Studio 10.0\VC\INCLUDE\stdio.h(325) : see declaration of 'sscanf'
+src\game.cpp(173) : warning C4996: 'sscanf': This function or variable may be unsafe. Consider using sscanf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+        c:\Program Files (x86)\Microsoft Visual Studio 10.0\VC\INCLUDE\stdio.h(325) : see declaration of 'sscanf'
+main.cpp
+src\main.cpp(29) : warning C4996: 'fopen': This function or variable may be unsafe. Consider using fopen_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+        c:\Program Files (x86)\Microsoft Visual Studio 10.0\VC\INCLUDE\stdio.h(234) : see declaration of 'fopen'
+src\main.cpp(30) : warning C4996: 'fopen': This function or variable may be unsafe. Consider using fopen_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+        c:\Program Files (x86)\Microsoft Visual Studio 10.0\VC\INCLUDE\stdio.h(234) : see declaration of 'fopen'
+src\main.cpp(73) : warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+        c:\Program Files (x86)\Microsoft Visual Studio 10.0\VC\INCLUDE\stdio.h(371) : see declaration of 'sprintf'
+src\main.cpp(83) : warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+        c:\Program Files (x86)\Microsoft Visual Studio 10.0\VC\INCLUDE\stdio.h(371) : see declaration of 'sprintf'
+src\main.cpp(88) : warning C4996: 'fopen': This function or variable may be unsafe. Consider using fopen_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+        c:\Program Files (x86)\Microsoft Visual Studio 10.0\VC\INCLUDE\stdio.h(234) : see declaration of 'fopen'
+        1 file(s) moved.
+16 File(s) copied
+24 File(s) copied
+BUILD OK: "C:\Users\Klein\Desktop\NeonKlein_1.0_Completo\bin\Win32\Release\default.exe"
